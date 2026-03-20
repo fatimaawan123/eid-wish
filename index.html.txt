@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eid Mubarak Wish</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        text-align: center;
+        background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+        color: white;
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 50px;
+        font-size: 40px;
+    }
+
+    input {
+        padding: 10px;
+        font-size: 18px;
+        border-radius: 10px;
+        border: none;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        margin-top: 10px;
+        border-radius: 10px;
+        border: none;
+        background: gold;
+        cursor: pointer;
+    }
+
+    #wish {
+        margin-top: 30px;
+        font-size: 20px;
+        padding: 20px;
+    }
+
+    /* Balloons */
+    .balloon {
+        width: 50px;
+        height: 70px;
+        background: red;
+        border-radius: 50%;
+        position: absolute;
+        bottom: -100px;
+        animation: float 6s infinite;
+    }
+
+    @keyframes float {
+        0% {transform: translateY(0);}
+        100% {transform: translateY(-800px);}
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🌙 Eid Mubarak 🌙</h1>
+
+<input type="text" id="name" placeholder="Enter your name">
+<br>
+<button onclick="generateWish()">Generate Wish</button>
+
+<div id="wish"></div>
+
+<script>
+function generateWish() {
+    let name = document.getElementById("name").value;
+
+    let message = `Dear ${name}, 
+
+✨ Eid Mubarak! ✨
+
+May this beautiful occasion bring happiness, peace, and success into your life. 
+May Allah bless you with health, wealth, and endless joy.
+
+Enjoy every moment with your loved ones ❤️`;
+
+    document.getElementById("wish").innerText = message;
+}
+
+// Balloons generator
+for (let i = 0; i < 10; i++) {
+    let b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = Math.random() * window.innerWidth + "px";
+    b.style.background = ["red","yellow","blue","pink"][Math.floor(Math.random()*4)];
+    b.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(b);
+}
+</script>
+
+</body>
+</html>
